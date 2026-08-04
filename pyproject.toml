@@ -1,0 +1,24 @@
+[project]
+name = "solverate"
+version = "0.1.0"
+description = "A small, real, provider-agnostic coding-agent evaluation harness with Docker-sandboxed execution."
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "docker>=7.0.0",
+]
+
+[project.optional-dependencies]
+mlx = [
+    "mlx-lm>=0.20.0",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["solverate*"]

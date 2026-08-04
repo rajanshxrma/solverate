@@ -1,0 +1,13 @@
+# Builds the sandbox image the harness executes tasks in.
+# Usage: docker compose build sandbox
+#
+# This is not a "run the harness in docker" compose file; the harness
+# itself runs on the host (it needs mlx-lm, which needs Apple silicon, which
+# doesn't containerize) and talks to the Docker daemon to spin up one
+# throwaway sandbox container per task attempt. See solverate/sandbox.py.
+services:
+  sandbox:
+    build:
+      context: .
+      dockerfile: sandbox/Dockerfile
+    image: solverate-sandbox:latest
