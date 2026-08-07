@@ -1,0 +1,9 @@
+{
+  "id": "dedupe_preserve_order",
+  "category": "lists",
+  "kind": "fix",
+  "prompt": "dedupe(items) should return a new list with duplicate elements removed, keeping only the first occurrence of each, in original order. It currently uses set() which loses ordering. Fix it without changing the input list.",
+  "entry_file": "solution.py",
+  "function_name": "dedupe",
+  "timeout_sec": 20
+}

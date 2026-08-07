@@ -1,0 +1,9 @@
+{
+  "id": "run_length_encode",
+  "category": "strings",
+  "kind": "implement",
+  "prompt": "Implement encode(s) doing run-length encoding: each maximal run of a repeated character becomes '<count><char>'. encode('aaabbc') == '3a2b1c'. encode('') == ''. Every character gets an explicit count, including runs of 1.",
+  "entry_file": "solution.py",
+  "function_name": "encode",
+  "timeout_sec": 20
+}

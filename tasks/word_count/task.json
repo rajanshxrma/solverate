@@ -1,0 +1,9 @@
+{
+  "id": "word_count",
+  "category": "strings",
+  "kind": "implement",
+  "prompt": "Implement word_count(text) returning a dict mapping each word (lowercased, punctuation stripped) to how many times it occurs in text. Words are separated by whitespace.",
+  "entry_file": "solution.py",
+  "function_name": "word_count",
+  "timeout_sec": 20
+}

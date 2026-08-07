@@ -1,0 +1,9 @@
+{
+  "id": "balanced_parens",
+  "category": "strings",
+  "kind": "implement",
+  "prompt": "Implement is_balanced(s) which returns True if every ( ) [ ] { } bracket in s is properly opened, closed, and nested (other characters are ignored).",
+  "entry_file": "solution.py",
+  "function_name": "is_balanced",
+  "timeout_sec": 20
+}

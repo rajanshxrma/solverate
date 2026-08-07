@@ -1,0 +1,9 @@
+{
+  "id": "binary_search",
+  "category": "search",
+  "kind": "implement",
+  "prompt": "Implement binary_search(arr, target) on a list sorted in ascending order. Return the index of target if present, else -1. Must run in O(log n), not a linear scan.",
+  "entry_file": "solution.py",
+  "function_name": "binary_search",
+  "timeout_sec": 20
+}

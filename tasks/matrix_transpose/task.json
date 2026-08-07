@@ -1,0 +1,9 @@
+{
+  "id": "matrix_transpose",
+  "category": "matrices",
+  "kind": "implement",
+  "prompt": "Implement transpose(matrix) for a rectangular list-of-lists matrix (rows may have different lengths from columns, i.e. not necessarily square), returning its transpose.",
+  "entry_file": "solution.py",
+  "function_name": "transpose",
+  "timeout_sec": 20
+}

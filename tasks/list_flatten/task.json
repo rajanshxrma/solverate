@@ -1,0 +1,9 @@
+{
+  "id": "list_flatten",
+  "category": "lists",
+  "kind": "implement",
+  "prompt": "Implement flatten(nested) which takes an arbitrarily nested list of ints (lists inside lists inside lists, any depth) and returns a single flat list of the ints in original order.",
+  "entry_file": "solution.py",
+  "function_name": "flatten",
+  "timeout_sec": 20
+}

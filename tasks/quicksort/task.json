@@ -1,0 +1,9 @@
+{
+  "id": "quicksort",
+  "category": "sorting",
+  "kind": "fix",
+  "prompt": "quicksort(arr) should return a new list with arr's elements in ascending order. The current partition step has a bug that produces incorrectly ordered output for some inputs (in particular ones with duplicate values). Fix it.",
+  "entry_file": "solution.py",
+  "function_name": "quicksort",
+  "timeout_sec": 20
+}

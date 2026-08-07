@@ -1,0 +1,9 @@
+{
+  "id": "anagram_groups",
+  "category": "strings",
+  "kind": "implement",
+  "prompt": "Implement group_anagrams(words) which groups the strings in words into lists of anagrams of each other. The order of groups and the order of words within a group does not matter.",
+  "entry_file": "solution.py",
+  "function_name": "group_anagrams",
+  "timeout_sec": 20
+}

@@ -1,0 +1,9 @@
+{
+  "id": "is_palindrome",
+  "category": "strings",
+  "kind": "implement",
+  "prompt": "Implement is_palindrome(s) returning True if s reads the same forwards and backwards, ignoring case, spaces, and punctuation (consider only alphanumeric characters).",
+  "entry_file": "solution.py",
+  "function_name": "is_palindrome",
+  "timeout_sec": 20
+}

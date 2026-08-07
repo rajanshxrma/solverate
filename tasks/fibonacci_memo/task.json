@@ -1,0 +1,9 @@
+{
+  "id": "fibonacci_memo",
+  "category": "recursion",
+  "kind": "fix",
+  "prompt": "fib(n) should return the nth Fibonacci number (fib(0)=0, fib(1)=1, fib(n)=fib(n-1)+fib(n-2)), memoized so it's fast for n up to a few hundred. It currently gives the wrong answer for n >= 2. Fix it, keep it memoized.",
+  "entry_file": "solution.py",
+  "function_name": "fib",
+  "timeout_sec": 25
+}

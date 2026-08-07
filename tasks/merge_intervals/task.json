@@ -1,0 +1,9 @@
+{
+  "id": "merge_intervals",
+  "category": "arrays",
+  "kind": "fix",
+  "prompt": "merge_intervals(intervals) takes a list of [start, end] pairs and returns a list of merged, non-overlapping intervals sorted by start. It currently doesn't sort first, so it produces wrong results on unsorted input. Fix it.",
+  "entry_file": "solution.py",
+  "function_name": "merge_intervals",
+  "timeout_sec": 20
+}

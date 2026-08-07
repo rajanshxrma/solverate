@@ -1,0 +1,9 @@
+{
+  "id": "string_reverse_words",
+  "category": "strings",
+  "kind": "fix",
+  "prompt": "reverse_words(s) should return the words of s in reverse order, joined by single spaces, with any leading/trailing/duplicate whitespace collapsed. It currently just reverses the raw characters, which is wrong. Fix it.",
+  "entry_file": "solution.py",
+  "function_name": "reverse_words",
+  "timeout_sec": 20
+}

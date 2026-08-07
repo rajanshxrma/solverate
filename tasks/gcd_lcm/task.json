@@ -1,0 +1,9 @@
+{
+  "id": "gcd_lcm",
+  "category": "math",
+  "kind": "implement",
+  "prompt": "Implement gcd_lcm(a, b) for positive integers a, b, returning a tuple (gcd, lcm) of their greatest common divisor and least common multiple.",
+  "entry_file": "solution.py",
+  "function_name": "gcd_lcm",
+  "timeout_sec": 20
+}

@@ -1,0 +1,9 @@
+{
+  "id": "two_sum",
+  "category": "arrays",
+  "kind": "fix",
+  "prompt": "two_sum(nums, target) should return a tuple (i, j) of two distinct indices such that nums[i] + nums[j] == target (i < j). Assume exactly one valid answer exists. It currently can return the same index twice or the wrong pair. Fix it.",
+  "entry_file": "solution.py",
+  "function_name": "two_sum",
+  "timeout_sec": 20
+}

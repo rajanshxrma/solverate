@@ -1,0 +1,9 @@
+{
+  "id": "caesar_cipher",
+  "category": "strings",
+  "kind": "fix",
+  "prompt": "caesar_encrypt(s, shift) should shift each letter of s by `shift` positions in the alphabet, wrapping around (so 'z' shifted by 1 becomes 'a'), preserving case, and leaving non-letter characters unchanged. It currently doesn't wrap around the alphabet. Fix it.",
+  "entry_file": "solution.py",
+  "function_name": "caesar_encrypt",
+  "timeout_sec": 20
+}
