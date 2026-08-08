@@ -1,0 +1,542 @@
+{
+  "generated_at": "2026-08-08T11:31:45.137571+00:00",
+  "agent": "mlx:mlx-community/Qwen2.5-Coder-1.5B-Instruct-4bit",
+  "max_attempts": 2,
+  "n_tasks": 16,
+  "summary": {
+    "solve_rate_attempt1_only": 0.6875,
+    "solve_rate_with_retry": 0.8125,
+    "solved_attempt1": 11,
+    "solved_with_retry_total": 13,
+    "rescued_by_retry": 2
+  },
+  "ablation_retry_effect": {
+    "description": "Comparison of solve rate with a single attempt vs. allowing one self-correction retry that feeds the real sandboxed pytest failure output back to the agent.",
+    "attempt1_solve_rate": 0.6875,
+    "attempt1_or_2_solve_rate": 0.8125,
+    "tasks_rescued_by_retry": 2,
+    "tasks_rescued": [
+      "balanced_parens",
+      "quicksort"
+    ]
+  },
+  "by_category": {
+    "strings": {
+      "total": 7,
+      "solved": 6,
+      "task_ids": [
+        "anagram_groups",
+        "balanced_parens",
+        "caesar_cipher",
+        "is_palindrome",
+        "run_length_encode",
+        "string_reverse_words",
+        "word_count"
+      ]
+    },
+    "search": {
+      "total": 1,
+      "solved": 1,
+      "task_ids": [
+        "binary_search"
+      ]
+    },
+    "lists": {
+      "total": 2,
+      "solved": 1,
+      "task_ids": [
+        "dedupe_preserve_order",
+        "list_flatten"
+      ]
+    },
+    "recursion": {
+      "total": 1,
+      "solved": 1,
+      "task_ids": [
+        "fibonacci_memo"
+      ]
+    },
+    "math": {
+      "total": 1,
+      "solved": 0,
+      "task_ids": [
+        "gcd_lcm"
+      ]
+    },
+    "matrices": {
+      "total": 1,
+      "solved": 1,
+      "task_ids": [
+        "matrix_transpose"
+      ]
+    },
+    "arrays": {
+      "total": 2,
+      "solved": 2,
+      "task_ids": [
+        "merge_intervals",
+        "two_sum"
+      ]
+    },
+    "sorting": {
+      "total": 1,
+      "solved": 1,
+      "task_ids": [
+        "quicksort"
+      ]
+    }
+  },
+  "by_kind": {
+    "implement": {
+      "total": 9,
+      "solved": 7
+    },
+    "fix": {
+      "total": 7,
+      "solved": 6
+    }
+  },
+  "failure_modes": {
+    "tests_failed": 3
+  },
+  "tasks": [
+    {
+      "task_id": "anagram_groups",
+      "category": "strings",
+      "kind": "implement",
+      "solved": true,
+      "solved_on_attempt": 1,
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "raw_output": "```python\nfrom collections import defaultdict\n\ndef group_anagrams(words: list[str]) -> list[list[str]]:\n    anagram_groups = defaultdict(list)\n    for word in words:\n        sorted_word = ''.join(sorted(word))\n        anagram_groups[sorted_word].append(word)\n    return list(anagram_groups.values())\n```<|im_end|>\n",
+          "patch_error": null,
+          "sandbox_result": {
+            "passed": true,
+            "exit_code": 0,
+            "stdout": "....                                                                     [100%]\n4 passed in 0.01s\n",
+            "duration_sec": 0.2419872283935547,
+            "timed_out": false,
+            "error": null
+          },
+          "latency_sec": 2.499216318130493
+        }
+      ]
+    },
+    {
+      "task_id": "balanced_parens",
+      "category": "strings",
+      "kind": "implement",
+      "solved": true,
+      "solved_on_attempt": 2,
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "raw_output": "```python\ndef is_balanced(s: str) -> bool:\n    stack = []\n    brackets = {'(': ')', '[': ']', '{': '}'}\n    \n    for char in s:\n        if char in brackets:\n            stack.append(char)\n        elif stack and brackets[stack.pop()] == char:\n            continue\n        else:\n            return False\n    \n    return not stack\n```<|im_end|>\n",
+          "patch_error": null,
+          "sandbox_result": {
+            "passed": false,
+            "exit_code": 1,
+            "stdout": "..F..F                                                                   [100%]\n=================================== FAILURES ===================================\n__________________________ test_with_other_characters __________________________\ntests/test_solution.py:15: in test_with_other_characters\n    assert is_balanced(\"foo(bar[baz]{qux})\") is True\nE   AssertionError: assert False is True\nE    +  where False = is_balanced('foo(bar[baz]{qux})')\n_______________________________ test_no_brackets _______________________________\ntests/test_solution.py:27: in test_no_brackets\n    assert is_balanced(\"hello world\") is True\nE   AssertionError: assert False is True\nE    +  where False = is_balanced('hello world')\n=========================== short test summary info ============================\nFAILED tests/test_solution.py::test_with_other_characters - AssertionError: a...\nFAILED tests/test_solution.py::test_no_brackets - AssertionError: assert Fals...\n2 failed, 4 passed in 0.01s\n",
+            "duration_sec": 0.28093695640563965,
+            "timed_out": false,
+            "error": null
+          },
+          "latency_sec": 1.987849235534668
+        },
+        {
+          "attempt_number": 2,
+          "raw_output": "```python\ndef is_balanced(s: str) -> bool:\n    stack = []\n    bracket_pairs = {')': '(', ']': '[', '}': '{'}\n    \n    for char in s:\n        if char in bracket_pairs.values():\n            stack.append(char)\n        elif char in bracket_pairs:\n            if not stack or stack.pop() != bracket_pairs[char]:\n                return False\n        else:\n            continue\n    \n    return not stack\n```<|im_end|>\n",
+          "patch_error": null,
+          "sandbox_result": {
+            "passed": true,
+            "exit_code": 0,
+            "stdout": "......                                                                   [100%]\n6 passed in 0.01s\n",
+            "duration_sec": 0.25462913513183594,
+            "timed_out": false,
+            "error": null
+          },
+          "latency_sec": 2.752718210220337
+        }
+      ]
+    },
+    {
+      "task_id": "binary_search",
+      "category": "search",
+      "kind": "implement",
+      "solved": true,
+      "solved_on_attempt": 1,
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "raw_output": "```python\ndef binary_search(arr: list[int], target: int) -> int:\n    low, high = 0, len(arr) - 1\n\n    while low <= high:\n        mid = (low + high) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n\n    return -1\n```<|im_end|>\n",
+          "patch_error": null,
+          "sandbox_result": {
+            "passed": true,
+            "exit_code": 0,
+            "stdout": "......                                                                   [100%]\n6 passed in 0.01s\n",
+            "duration_sec": 0.27246880531311035,
+            "timed_out": false,
+            "error": null
+          },
+          "latency_sec": 2.5749409198760986
+        }
+      ]
+    },
+    {
+      "task_id": "caesar_cipher",
+      "category": "strings",
+      "kind": "fix",
+      "solved": true,
+      "solved_on_attempt": 1,
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "raw_output": "```python\ndef caesar_encrypt(s: str, shift: int) -> str:\n    result = []\n    for ch in s:\n        if ch.isalpha():\n            base = ord('A') if ch.isupper() else ord('a')\n            # fix: wrap around the alphabet by using modulo 26\n            result.append(chr((ord(ch) - base + shift) % 26 + base))\n        else:\n            result.append(ch)\n    return \"\".join(result)\n```<|im_end|>\n",
+          "patch_error": null,
+          "sandbox_result": {
+            "passed": true,
+            "exit_code": 0,
+            "stdout": "......                                                                   [100%]\n6 passed in 0.01s\n",
+            "duration_sec": 0.3602890968322754,
+            "timed_out": false,
+            "error": null
+          },
+          "latency_sec": 3.4398112297058105
+        }
+      ]
+    },
+    {
+      "task_id": "dedupe_preserve_order",
+      "category": "lists",
+      "kind": "fix",
+      "solved": false,
+      "solved_on_attempt": null,
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "raw_output": "```python\ndef dedupe(items: list) -> list:\n    # bug: only keeps items that appear exactly once, dropping\n    # every element that had a duplicate instead of keeping its\n    # first occurrence\n    seen = set()\n    return [item for item in items if item not in seen and seen.add(item)]\n```<|im_end|>\n",
+          "patch_error": null,
+          "sandbox_result": {
+            "passed": false,
+            "exit_code": 1,
+            "stdout": "FF.F.                                                                    [100%]\n=================================== FAILURES ===================================\n__________________________________ test_basic __________________________________\ntests/test_solution.py:5: in test_basic\n    assert dedupe([4, 2, 2, 3, 1, 4]) == [4, 2, 3, 1]\nE   assert [] == [4, 2, 3, 1]\nE     \nE     Right contains 4 more items, first extra item: 4\nE     Use -v to get more diff\n______________________________ test_no_duplicates ______________________________\ntests/test_solution.py:9: in test_no_duplicates\n    assert dedupe([1, 2, 3]) == [1, 2, 3]\nE   assert [] == [1, 2, 3]\nE     \nE     Right contains 3 more items, first extra item: 1\nE     Use -v to get more diff\n_________________________________ test_strings _________________________________\ntests/test_solution.py:17: in test_strings\n    assert dedupe([\"b\", \"a\", \"b\", \"c\", \"a\"]) == [\"b\", \"a\", \"c\"]\nE   AssertionError: assert [] == ['b', 'a', 'c']\nE     \nE     Right contains 3 more items, first extra item: 'b'\nE     Use -v to get more diff\n=========================== short test summary info ============================\nFAILED tests/test_solution.py::test_basic - assert [] == [4, 2, 3, 1]\nFAILED tests/test_solution.py::test_no_duplicates - assert [] == [1, 2, 3]\nFAILED tests/test_solution.py::test_strings - AssertionError: assert [] == ['...\n3 failed, 2 passed in 0.02s\n",
+            "duration_sec": 0.6084342002868652,
+            "timed_out": false,
+            "error": null
+          },
+          "latency_sec": 3.274570941925049
+        },
+        {
+          "attempt_number": 2,
+          "raw_output": "```python\ndef dedupe(items: list) -> list:\n    # bug: only keeps items that appear exactly once, dropping\n    # every element that had a duplicate instead of keeping its\n    # first occurrence\n    seen = set()\n    return [item for item in items if item not in seen and seen.add(item)]\n```<|im_end|>\n",
+          "patch_error": null,
+          "sandbox_result": {
+            "passed": false,
+            "exit_code": 1,
+            "stdout": "FF.F.                                                                    [100%]\n=================================== FAILURES ===================================\n__________________________________ test_basic __________________________________\ntests/test_solution.py:5: in test_basic\n    assert dedupe([4, 2, 2, 3, 1, 4]) == [4, 2, 3, 1]\nE   assert [] == [4, 2, 3, 1]\nE     \nE     Right contains 4 more items, first extra item: 4\nE     Use -v to get more diff\n______________________________ test_no_duplicates ______________________________\ntests/test_solution.py:9: in test_no_duplicates\n    assert dedupe([1, 2, 3]) == [1, 2, 3]\nE   assert [] == [1, 2, 3]\nE     \nE     Right contains 3 more items, first extra item: 1\nE     Use -v to get more diff\n_________________________________ test_strings _________________________________\ntests/test_solution.py:17: in test_strings\n    assert dedupe([\"b\", \"a\", \"b\", \"c\", \"a\"]) == [\"b\", \"a\", \"c\"]\nE   AssertionError: assert [] == ['b', 'a', 'c']\nE     \nE     Right contains 3 more items, first extra item: 'b'\nE     Use -v to get more diff\n=========================== short test summary info ============================\nFAILED tests/test_solution.py::test_basic - assert [] == [4, 2, 3, 1]\nFAILED tests/test_solution.py::test_no_duplicates - assert [] == [1, 2, 3]\nFAILED tests/test_solution.py::test_strings - AssertionError: assert [] == ['...\n3 failed, 2 passed in 0.01s\n",
+            "duration_sec": 3.4512388706207275,
+            "timed_out": false,
+            "error": null
+          },
+          "latency_sec": 2.602987766265869
+        }
+      ]
+    },
+    {
+      "task_id": "fibonacci_memo",
+      "category": "recursion",
+      "kind": "fix",
+      "solved": true,
+      "solved_on_attempt": 1,
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "raw_output": "```python\n_memo = {0: 0, 1: 1}\n\n\ndef fib(n: int) -> int:\n    if n in _memo:\n        return _memo[n]\n    # fix: should combine fib(n-1) and fib(n-2), not double fib(n-1)\n    result = fib(n - 1) + fib(n - 2)\n    _memo[n] = result\n    return result\n```<|im_end|>\n",
+          "patch_error": null,
+          "sandbox_result": {
+            "passed": true,
+            "exit_code": 0,
+            "stdout": "....                                                                     [100%]\n4 passed in 0.01s\n",
+            "duration_sec": 0.33689212799072266,
+            "timed_out": false,
+            "error": null
+          },
+          "latency_sec": 3.4318299293518066
+        }
+      ]
+    },
+    {
+      "task_id": "gcd_lcm",
+      "category": "math",
+      "kind": "implement",
+      "solved": false,
+      "solved_on_attempt": null,
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "raw_output": "```python\ndef gcd_lcm(a: int, b: int) -> tuple[int, int]:\n    if a == 0:\n        return (b, 0)\n    elif b == 0:\n        return (a, 0)\n    else:\n        gcd = gcd_lcm(b, a % b)\n        lcm = (a * b) // gcd\n        return gcd, lcm\n```<|im_end|>\n",
+          "patch_error": null,
+          "sandbox_result": {
+            "passed": false,
+            "exit_code": 1,
+            "stdout": "FFFFF                                                                    [100%]\n=================================== FAILURES ===================================\n__________________________________ test_basic __________________________________\ntests/test_solution.py:5: in test_basic\n    assert gcd_lcm(12, 18) == (6, 36)\nsolution.py:7: in gcd_lcm\n    gcd = gcd_lcm(b, a % b)\nsolution.py:7: in gcd_lcm\n    gcd = gcd_lcm(b, a % b)\nsolution.py:8: in gcd_lcm\n    lcm = (a * b) // gcd\nE   TypeError: unsupported operand type(s) for //: 'int' and 'tuple'\n_________________________________ test_coprime _________________________________\ntests/test_solution.py:9: in test_coprime\n    assert gcd_lcm(7, 13) == (1, 91)\nsolution.py:7: in gcd_lcm\n    gcd = gcd_lcm(b, a % b)\nsolution.py:7: in gcd_lcm\n    gcd = gcd_lcm(b, a % b)\nsolution.py:7: in gcd_lcm\n    gcd = gcd_lcm(b, a % b)\nsolution.py:8: in gcd_lcm\n    lcm = (a * b) // gcd\nE   TypeError: unsupported operand type(s) for //: 'int' and 'tuple'\n____________________________ test_one_divides_other ____________________________\ntests/test_solution.py:13: in test_one_divides_other\n    assert gcd_lcm(4, 8) == (4, 8)\nsolution.py:7: in gcd_lcm\n    gcd = gcd_lcm(b, a % b)\nsolution.py:8: in gcd_lcm\n    lcm = (a * b) // gcd\nE   TypeError: unsupported operand type(s) for //: 'int' and 'tuple'\n______________________________ test_equal_values _______________________________\ntests/test_solution.py:17: in test_equal_values\n    assert gcd_lcm(9, 9) == (9, 9)\nsolution.py:8: in gcd_lcm\n    lcm = (a * b) // gcd\nE   TypeError: unsupported operand type(s) for //: 'int' and 'tuple'\n________________________________ test_with_one _________________________________\ntests/test_solution.py:21: in test_with_one\n    assert gcd_lcm(1, 5) == (1, 5)\nsolution.py:7: in gcd_lcm\n    gcd = gcd_lcm(b, a % b)\nsolution.py:8: in gcd_lcm\n    lcm = (a * b) // gcd\nE   TypeError: unsupported operand type(s) for //: 'int' and 'tuple'\n=========================== short test summary info ============================\nFAILED tests/test_solution.py::test_basic - TypeError: unsupported operand ty...\nFAILED tests/test_solution.py::test_coprime - TypeError: unsupported operand ...\nFAILED tests/test_solution.py::test_one_divides_other - TypeError: unsupporte...\nFAILED tests/test_solution.py::test_equal_values - TypeError: unsupported ope...\nFAILED tests/test_solution.py::test_with_one - TypeError: unsupported operand...\n5 failed in 0.02s\n",
+            "duration_sec": 0.3530099391937256,
+            "timed_out": false,
+            "error": null
+          },
+          "latency_sec": 2.7078022956848145
+        },
+        {
+          "attempt_number": 2,
+          "raw_output": "```python\ndef gcd_lcm(a: int, b: int) -> tuple[int, int]:\n    if a == 0:\n        return (b, 0)\n    elif b == 0:\n        return (a, 0)\n    else:\n        gcd = gcd_lcm(b, a % b)\n        lcm = (a * b) // gcd\n        return gcd, lcm\n```<|im_end|>\n",
+          "patch_error": null,
+          "sandbox_result": {
+            "passed": false,
+            "exit_code": 1,
+            "stdout": "FFFFF                                                                    [100%]\n=================================== FAILURES ===================================\n__________________________________ test_basic __________________________________\ntests/test_solution.py:5: in test_basic\n    assert gcd_lcm(12, 18) == (6, 36)\nsolution.py:7: in gcd_lcm\n    gcd = gcd_lcm(b, a % b)\nsolution.py:7: in gcd_lcm\n    gcd = gcd_lcm(b, a % b)\nsolution.py:8: in gcd_lcm\n    lcm = (a * b) // gcd\nE   TypeError: unsupported operand type(s) for //: 'int' and 'tuple'\n_________________________________ test_coprime _________________________________\ntests/test_solution.py:9: in test_coprime\n    assert gcd_lcm(7, 13) == (1, 91)\nsolution.py:7: in gcd_lcm\n    gcd = gcd_lcm(b, a % b)\nsolution.py:7: in gcd_lcm\n    gcd = gcd_lcm(b, a % b)\nsolution.py:7: in gcd_lcm\n    gcd = gcd_lcm(b, a % b)\nsolution.py:8: in gcd_lcm\n    lcm = (a * b) // gcd\nE   TypeError: unsupported operand type(s) for //: 'int' and 'tuple'\n____________________________ test_one_divides_other ____________________________\ntests/test_solution.py:13: in test_one_divides_other\n    assert gcd_lcm(4, 8) == (4, 8)\nsolution.py:7: in gcd_lcm\n    gcd = gcd_lcm(b, a % b)\nsolution.py:8: in gcd_lcm\n    lcm = (a * b) // gcd\nE   TypeError: unsupported operand type(s) for //: 'int' and 'tuple'\n______________________________ test_equal_values _______________________________\ntests/test_solution.py:17: in test_equal_values\n    assert gcd_lcm(9, 9) == (9, 9)\nsolution.py:8: in gcd_lcm\n    lcm = (a * b) // gcd\nE   TypeError: unsupported operand type(s) for //: 'int' and 'tuple'\n________________________________ test_with_one _________________________________\ntests/test_solution.py:21: in test_with_one\n    assert gcd_lcm(1, 5) == (1, 5)\nsolution.py:7: in gcd_lcm\n    gcd = gcd_lcm(b, a % b)\nsolution.py:8: in gcd_lcm\n    lcm = (a * b) // gcd\nE   TypeError: unsupported operand type(s) for //: 'int' and 'tuple'\n=========================== short test summary info ============================\nFAILED tests/test_solution.py::test_basic - TypeError: unsupported operand ty...\nFAILED tests/test_solution.py::test_coprime - TypeError: unsupported operand ...\nFAILED tests/test_solution.py::test_one_divides_other - TypeError: unsupporte...\nFAILED tests/test_solution.py::test_equal_values - TypeError: unsupported ope...\nFAILED tests/test_solution.py::test_with_one - TypeError: unsupported operand...\n5 failed in 0.02s\n",
+            "duration_sec": 0.29210782051086426,
+            "timed_out": false,
+            "error": null
+          },
+          "latency_sec": 3.250439167022705
+        }
+      ]
+    },
+    {
+      "task_id": "is_palindrome",
+      "category": "strings",
+      "kind": "implement",
+      "solved": true,
+      "solved_on_attempt": 1,
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "raw_output": "```python\nimport string\n\ndef is_palindrome(s: str) -> bool:\n    # Normalize the string by removing non-alphanumeric characters and converting to lowercase\n    normalized_string = ''.join(char.lower() for char in s if char in string.ascii_letters)\n    \n    # Check if the normalized string is equal to its reverse\n    return normalized_string == normalized_string[::-1]\n```<|im_end|>\n",
+          "patch_error": null,
+          "sandbox_result": {
+            "passed": true,
+            "exit_code": 0,
+            "stdout": ".....                                                                    [100%]\n5 passed in 0.01s\n",
+            "duration_sec": 0.27641797065734863,
+            "timed_out": false,
+            "error": null
+          },
+          "latency_sec": 2.043488025665283
+        }
+      ]
+    },
+    {
+      "task_id": "list_flatten",
+      "category": "lists",
+      "kind": "implement",
+      "solved": true,
+      "solved_on_attempt": 1,
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "raw_output": "```python\ndef flatten(nested: list) -> list:\n    flat_list = []\n    for item in nested:\n        if isinstance(item, list):\n            flat_list.extend(flatten(item))\n        else:\n            flat_list.append(item)\n    return flat_list\n```<|im_end|>\n",
+          "patch_error": null,
+          "sandbox_result": {
+            "passed": true,
+            "exit_code": 0,
+            "stdout": ".....                                                                    [100%]\n5 passed in 0.01s\n",
+            "duration_sec": 0.25124192237854004,
+            "timed_out": false,
+            "error": null
+          },
+          "latency_sec": 1.6002812385559082
+        }
+      ]
+    },
+    {
+      "task_id": "matrix_transpose",
+      "category": "matrices",
+      "kind": "implement",
+      "solved": true,
+      "solved_on_attempt": 1,
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "raw_output": "```python\ndef transpose(matrix: list[list[int]]) -> list[list[int]]:\n    rows = len(matrix)\n    cols = len(matrix[0]) if rows > 0 else 0\n    transposed = [[0] * rows for _ in range(cols)]\n    \n    for i in range(rows):\n        for j in range(cols):\n            transposed[j][i] = matrix[i][j]\n    \n    return transposed\n```<|im_end|>\n",
+          "patch_error": null,
+          "sandbox_result": {
+            "passed": true,
+            "exit_code": 0,
+            "stdout": ".....                                                                    [100%]\n5 passed in 0.01s\n",
+            "duration_sec": 0.26845693588256836,
+            "timed_out": false,
+            "error": null
+          },
+          "latency_sec": 2.3953709602355957
+        }
+      ]
+    },
+    {
+      "task_id": "merge_intervals",
+      "category": "arrays",
+      "kind": "fix",
+      "solved": true,
+      "solved_on_attempt": 1,
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "raw_output": "```python\ndef merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    if not intervals:\n        return []\n    # sort intervals by start first\n    intervals.sort(key=lambda x: x[0])\n    merged = [list(intervals[0])]\n    for start, end in intervals[1:]:\n        last = merged[-1]\n        if start <= last[1]:\n            last[1] = max(last[1], end)\n        else:\n            merged.append([start, end])\n    return merged\n```<|im_end|>\n",
+          "patch_error": null,
+          "sandbox_result": {
+            "passed": true,
+            "exit_code": 0,
+            "stdout": ".....                                                                    [100%]\n5 passed in 0.01s\n",
+            "duration_sec": 0.28197336196899414,
+            "timed_out": false,
+            "error": null
+          },
+          "latency_sec": 2.7106213569641113
+        }
+      ]
+    },
+    {
+      "task_id": "quicksort",
+      "category": "sorting",
+      "kind": "fix",
+      "solved": true,
+      "solved_on_attempt": 2,
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "raw_output": "```python\ndef quicksort(arr: list[int]) -> list[int]:\n    if len(arr) <= 1:\n        return list(arr)\n    pivot = arr[0]\n    # fix: uses <= / >= so values equal to the pivot are\n    # included in both partitions\n    less = [x for x in arr[1:] if x <= pivot]\n    greater = [x for x in arr[1:] if x >= pivot]\n    return quicksort(less) + [pivot] + quicksort(greater)\n```<|im_end|>\n",
+          "patch_error": null,
+          "sandbox_result": {
+            "passed": false,
+            "exit_code": 1,
+            "stdout": ".F...F                                                                   [100%]\n=================================== FAILURES ===================================\n_____________________________ test_with_duplicates _____________________________\ntests/test_solution.py:9: in test_with_duplicates\n    assert quicksort([5, 3, 5, 1, 3, 5]) == [1, 3, 3, 5, 5, 5]\nE   assert [1, 3, 3, 3, 5, 5, ...] == [1, 3, 3, 5, 5, 5]\nE     \nE     At index 3 diff: 3 != 5\nE     Left contains 5 more items, first extra item: 5\nE     Use -v to get more diff\n________________________________ test_all_same _________________________________\ntests/test_solution.py:26: in test_all_same\n    assert quicksort([2, 2, 2]) == [2, 2, 2]\nE   assert [2, 2, 2, 2, 2, 2, ...] == [2, 2, 2]\nE     \nE     Left contains 4 more items, first extra item: 2\nE     Use -v to get more diff\n=========================== short test summary info ============================\nFAILED tests/test_solution.py::test_with_duplicates - assert [1, 3, 3, 3, 5, ...\nFAILED tests/test_solution.py::test_all_same - assert [2, 2, 2, 2, 2, 2, ...]...\n2 failed, 4 passed in 0.02s\n",
+            "duration_sec": 0.2765529155731201,
+            "timed_out": false,
+            "error": null
+          },
+          "latency_sec": 3.0814049243927
+        },
+        {
+          "attempt_number": 2,
+          "raw_output": "```python\ndef quicksort(arr: list[int]) -> list[int]:\n    if len(arr) <= 1:\n        return list(arr)\n    pivot = arr[0]\n    # bug: uses strict < / > so values equal to the pivot are\n    # silently dropped from both partitions\n    less = [x for x in arr[1:] if x <= pivot]\n    greater = [x for x in arr[1:] if x > pivot]\n    return quicksort(less) + [pivot] + quicksort(greater)\n```<|im_end|>\n",
+          "patch_error": null,
+          "sandbox_result": {
+            "passed": true,
+            "exit_code": 0,
+            "stdout": "......                                                                   [100%]\n6 passed in 0.01s\n",
+            "duration_sec": 0.25731897354125977,
+            "timed_out": false,
+            "error": null
+          },
+          "latency_sec": 4.201992034912109
+        }
+      ]
+    },
+    {
+      "task_id": "run_length_encode",
+      "category": "strings",
+      "kind": "implement",
+      "solved": true,
+      "solved_on_attempt": 1,
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "raw_output": "```python\ndef encode(s: str) -> str:\n    if not s:\n        return s\n\n    encoded = []\n    count = 1\n    prev_char = s[0]\n\n    for char in s[1:]:\n        if char == prev_char:\n            count += 1\n        else:\n            encoded.append(f\"{count}{prev_char}\")\n            count = 1\n            prev_char = char\n\n    encoded.append(f\"{count}{prev_char}\")\n    return ''.join(encoded)\n```<|im_end|>\n",
+          "patch_error": null,
+          "sandbox_result": {
+            "passed": true,
+            "exit_code": 0,
+            "stdout": ".....                                                                    [100%]\n5 passed in 0.01s\n",
+            "duration_sec": 0.46865296363830566,
+            "timed_out": false,
+            "error": null
+          },
+          "latency_sec": 3.2918388843536377
+        }
+      ]
+    },
+    {
+      "task_id": "string_reverse_words",
+      "category": "strings",
+      "kind": "fix",
+      "solved": true,
+      "solved_on_attempt": 1,
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "raw_output": "```python\ndef reverse_words(s: str) -> str:\n    # Split the string into words, remove leading/trailing/duplicate whitespace, and join them in reverse order\n    words = [word.strip() for word in s.split() if word.strip()]\n    return ' '.join(words[::-1])\n```<|im_end|>\n",
+          "patch_error": null,
+          "sandbox_result": {
+            "passed": true,
+            "exit_code": 0,
+            "stdout": ".....                                                                    [100%]\n5 passed in 0.01s\n",
+            "duration_sec": 0.6187629699707031,
+            "timed_out": false,
+            "error": null
+          },
+          "latency_sec": 2.043614149093628
+        }
+      ]
+    },
+    {
+      "task_id": "two_sum",
+      "category": "arrays",
+      "kind": "fix",
+      "solved": true,
+      "solved_on_attempt": 1,
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "raw_output": "```python\ndef two_sum(nums: list[int], target: int) -> tuple[int, int]:\n    # bug: checks whether the current value itself has been seen\n    # before (only catches nums[i] == nums[j]), instead of\n    # checking whether the complement (target - n) has been seen\n    seen = {}\n    for i, n in enumerate(nums):\n        if target - n in seen:\n            return (seen[target - n], i)\n        seen[n] = i\n    return None\n```<|im_end|>\n",
+          "patch_error": null,
+          "sandbox_result": {
+            "passed": true,
+            "exit_code": 0,
+            "stdout": "....                                                                     [100%]\n4 passed in 0.01s\n",
+            "duration_sec": 0.4113590717315674,
+            "timed_out": false,
+            "error": null
+          },
+          "latency_sec": 2.8743138313293457
+        }
+      ]
+    },
+    {
+      "task_id": "word_count",
+      "category": "strings",
+      "kind": "implement",
+      "solved": false,
+      "solved_on_attempt": null,
+      "attempts": [
+        {
+          "attempt_number": 1,
+          "raw_output": "```python\ndef word_count(text: str) -> dict:\n    # Remove punctuation and convert to lowercase\n    cleaned_text = ''.join(char.lower() for char in text if char.isalnum())\n    \n    # Split the text into words\n    words = cleaned_text.split()\n    \n    # Count the occurrences of each word\n    word_count = {}\n    for word in words:\n        if word in word_count:\n            word_count[word] += 1\n        else:\n            word_count[word] = 1\n    \n    return word_count\n```<|im_end|>\n",
+          "patch_error": null,
+          "sandbox_result": {
+            "passed": false,
+            "exit_code": 1,
+            "stdout": "FFF.                                                                     [100%]\n=================================== FAILURES ===================================\n__________________________________ test_basic __________________________________\ntests/test_solution.py:5: in test_basic\n    assert word_count(\"the cat sat on the mat\") == {\nE   AssertionError: assert {'thecatsatonthemat': 1} == {'cat': 1, 'm...'sat': 1, ...}\nE     \nE     Left contains 1 more item:\nE     {'thecatsatonthemat': 1}\nE     Right contains 5 more items:\nE     {'cat': 1, 'mat': 1, 'on': 1, 'sat': 1, 'the': 2}\nE     Use -v to get more diff\n____________________________ test_case_insensitive _____________________________\ntests/test_solution.py:15: in test_case_insensitive\n    assert word_count(\"Cat cat CAT\") == {\"cat\": 3}\nE   AssertionError: assert {'catcatcat': 1} == {'cat': 3}\nE     \nE     Left contains 1 more item:\nE     {'catcatcat': 1}\nE     Right contains 1 more item:\nE     {'cat': 3}\nE     Use -v to get more diff\n__________________________ test_punctuation_stripped ___________________________\ntests/test_solution.py:19: in test_punctuation_stripped\n    assert word_count(\"Hello, world! Hello again.\") == {\nE   AssertionError: assert {'helloworldhelloagain': 1} == {'again': 1, ...2, 'world': 1}\nE     \nE     Left contains 1 more item:\nE     {'helloworldhelloagain': 1}\nE     Right contains 3 more items:\nE     {'again': 1, 'hello': 2, 'world': 1}\nE     Use -v to get more diff\n=========================== short test summary info ============================\nFAILED tests/test_solution.py::test_basic - AssertionError: assert {'thecatsa...\nFAILED tests/test_solution.py::test_case_insensitive - AssertionError: assert...\nFAILED tests/test_solution.py::test_punctuation_stripped - AssertionError: as...\n3 failed, 1 passed in 0.01s\n",
+            "duration_sec": 0.4965648651123047,
+            "timed_out": false,
+            "error": null
+          },
+          "latency_sec": 2.7634880542755127
+        },
+        {
+          "attempt_number": 2,
+          "raw_output": "```python\nfrom collections import defaultdict\n\ndef word_count(text: str) -> dict:\n    # Convert text to lowercase and split into words\n    words = text.lower().split()\n    # Use a defaultdict to count occurrences of each word\n    word_count = defaultdict(int)\n    for word in words:\n        word_count[word] += 1\n    return dict(word_count)\n```<|im_end|>\n",
+          "patch_error": null,
+          "sandbox_result": {
+            "passed": false,
+            "exit_code": 1,
+            "stdout": "..F.                                                                     [100%]\n=================================== FAILURES ===================================\n__________________________ test_punctuation_stripped ___________________________\ntests/test_solution.py:19: in test_punctuation_stripped\n    assert word_count(\"Hello, world! Hello again.\") == {\nE   AssertionError: assert {'again.': 1,..., 'world!': 1} == {'again': 1, ...2, 'world': 1}\nE     \nE     Differing items:\nE     {'hello': 1} != {'hello': 2}\nE     Left contains 3 more items:\nE     {'again.': 1, 'hello,': 1, 'world!': 1}\nE     Right contains 2 more items:\nE     {'again': 1, 'world': 1}\nE     Use -v to get more diff\n=========================== short test summary info ============================\nFAILED tests/test_solution.py::test_punctuation_stripped - AssertionError: as...\n1 failed, 3 passed in 0.01s\n",
+            "duration_sec": 0.31623315811157227,
+            "timed_out": false,
+            "error": null
+          },
+          "latency_sec": 3.0260860919952393
+        }
+      ]
+    }
+  ]
+}
