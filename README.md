@@ -71,11 +71,57 @@ Measured from `results/report.json` (`mlx-community/Qwen2.5-Coder-1.5B-Instruct-
 
 **Breakdown by task kind:** `implement` 7 / 9, `fix` 6 / 7.
 
+### What Self-Correction Rescued (and Where It Failed)
+
+When Attempt 1 fails, `solverate/harness.py` feeds the last 2,000 characters of real sandboxed `pytest` stdout back to the agent for Attempt 2. That single feedback loop rescued 2 of the 5 initial failures (`balanced_parens` and `quicksort`, +12.5 percentage points).
+
+Inspecting the 3 tasks that remained unsolved in `results/report.json` highlights three distinct small-model failure modes:
+
+1. **Uninformative traceback loop (`gcd_lcm`)**: On both attempts, the 1.5B model wrote `gcd = gcd_lcm(b, a % b)` inside a function returning a `(gcd, lcm)` tuple, then computed `(a * b) // gcd` on that tuple and hit `TypeError`. Without explicit type hints or decomposition, the raw `TypeError` traceback caused the model to emit the identical bug twice.
+2. **Idiom side-effect trap (`dedupe_preserve_order`)**: The model emitted `[item for item in items if item not in seen and seen.add(item)]`. Because `set.add()` returns `None` (falsy), `and` short-circuits every element to `False` and returns `[]`. Attempt 2 repeated the exact one-liner.
+3. **Partial recovery masked by binary solve rate (`word_count`)**: Attempt 1 stripped all non-alphanumeric characters including whitespace, collapsing the input into one token. After seeing the `pytest` diff, Attempt 2 switched to `text.lower().split()`, passing 2 of the 3 previously failing assertions but leaving trailing punctuation attached (`"hello," != "hello"`). Binary task pass/fail scores this as 0 despite fixing two test cases.
+
+## Execution Pipeline
+
+```text
+task.json + solution.py -> Agent.generate_patch() -> raw model output
+                                                            |
+                                          solverate/patch.py extracts code
+                                          and checks syntax via ast.parse
+                                                            |
+                                  solverate/sandbox.py creates fresh container:
+                                  - injects task + tests via docker cp
+                                  - network_disabled=True, non-root user
+                                  - cap_drop=["ALL"], 256 MB RAM, 64 PIDs
+                                  - enforces wall-clock timeout & removes container
+                                                            |
+                                            pass/fail + real pytest stdout
+                                                            |
+                            if failed and attempts < max_attempts:
+                              retry with real pytest failure stdout
+                                                            |
+                                       solverate/scoring.py writes report.json
+```
+
+Sandbox guarantees are tested directly against a live Docker daemon in `tests/integration/test_sandbox_docker.py`, including outbound socket rejection (`8.8.8.8:53`), absence of `/Users` host paths inside the container, and container kill/cleanup on a 30-second sleep exceeding a 3-second timeout budget.
+
+## Limitations & Next Steps
+
+- **Model & sample scale**: Results reflect a single 1.5B 4-bit local model on `n = 16` tasks. Comparing 7B+ local weights and hosted API agents via `solverate/agents/base.py` on a 50+ task set is the natural next benchmark expansion.
+- **Container boundary**: Standard Docker isolation (`network_disabled`, dropped capabilities, non-root, cgroup limits) protects against accidental host/network access during local evals; multi-tenant untrusted execution at scale would layer gVisor or Firecracker microVMs underneath.
+- **Patch format in evals**: Small local models reliably emit full-file fenced blocks rather than exact line-counted unified diffs. `apply_unified_diff` is implemented and unit-tested in `tests/unit/test_patch.py` for larger diff-native models.
+- **Single-turn feedback**: Extending `--max-attempts` beyond 2 with structured assertion summaries rather than raw stdout tails would directly test whether small models can escape traps like `gcd_lcm`.
+
 ## Development & CI
 
 ```bash
-pytest tests/ -v
+pytest tests/unit -v          # patch extraction, task loading, scoring (no Docker required)
+pytest tests/integration -v   # live Docker container isolation, timeout, and cleanup checks
+pytest tests/e2e -v           # end-to-end harness run in Docker with a deterministic scripted agent
+pytest tests/ -v              # full 28-test suite executed in GitHub Actions
 ```
+
+GitHub Actions (`.github/workflows/ci.yml`) runs the full 28-test `pytest` suite against real Docker containers on Ubuntu runners on every push.
 
 ## License
 
