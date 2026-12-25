@@ -121,7 +121,7 @@ pytest tests/e2e -v           # end-to-end harness run in Docker with a determin
 pytest tests/ -v              # full 28-test suite executed in GitHub Actions
 ```
 
-GitHub Actions (`.github/workflows/ci.yml`) runs the full 28-test `pytest` suite against real Docker containers on Ubuntu runners on every push.
+GitHub Actions (`.github/workflows/ci.yml`) runs the full 28-test `pytest` suite on Ubuntu runners on every push. The sandbox and end-to-end tests use real Docker containers.
 
 ## License
 
