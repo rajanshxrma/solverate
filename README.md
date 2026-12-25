@@ -123,6 +123,8 @@ pytest tests/ -v              # full 28-test suite executed in GitHub Actions
 
 GitHub Actions (`.github/workflows/ci.yml`) runs the full 28-test `pytest` suite on Ubuntu runners on every push. The sandbox and end-to-end tests use real Docker containers.
 
+If this helped you, starring the repo is the easiest way to help others find it.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
